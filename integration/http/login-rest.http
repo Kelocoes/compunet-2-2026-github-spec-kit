@@ -1,0 +1,26 @@
+### Login via REST (Username)
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+
+{
+  "identifier": "restuser",
+  "password": "password123"
+}
+
+### Login via REST (Email)
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+
+{
+  "identifier": "rest@example.com",
+  "password": "password123"
+}
+
+### Login via REST (Invalid)
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+
+{
+  "identifier": "restuser",
+  "password": "wrongpassword"
+}

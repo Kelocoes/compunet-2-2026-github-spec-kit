@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Home</title>
+</head>
+<body>
+    <h1>Welcome, <span th:text="${username}">User</span>!</h1>
+    <p>You have successfully logged in via MVC Session.</p>
+    <form th:action="@{/mvc/auth/logout}" method="post">
+        <button type="submit">Logout</button>
+    </form>
+</body>
+</html>

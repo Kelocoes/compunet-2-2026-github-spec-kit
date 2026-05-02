@@ -17,21 +17,27 @@
   the iteration process.
 -->
 
-**Language/Version**: [e.g., Python 3.11, Swift 5.9, Rust 1.75 or NEEDS CLARIFICATION]  
-**Primary Dependencies**: [e.g., FastAPI, UIKit, LLVM or NEEDS CLARIFICATION]  
-**Storage**: [if applicable, e.g., PostgreSQL, CoreData, files or N/A]  
-**Testing**: [e.g., pytest, XCTest, cargo test or NEEDS CLARIFICATION]  
-**Target Platform**: [e.g., Linux server, iOS 15+, WASM or NEEDS CLARIFICATION]
-**Project Type**: [e.g., library/cli/web-service/mobile-app/compiler/desktop-app or NEEDS CLARIFICATION]  
-**Performance Goals**: [domain-specific, e.g., 1000 req/s, 10k lines/sec, 60 fps or NEEDS CLARIFICATION]  
-**Constraints**: [domain-specific, e.g., <200ms p95, <100MB memory, offline-capable or NEEDS CLARIFICATION]  
-**Scale/Scope**: [domain-specific, e.g., 10k users, 1M LOC, 50 screens or NEEDS CLARIFICATION]
+**Language/Version**: Java 17  
+**Primary Dependencies**: Spring Boot, Lombok, MapStruct, JUnit 5, Mockito  
+**Storage**: [e.g., PostgreSQL, H2, or N/A]  
+**Testing**: JUnit 5, Mockito (Unit); Postman, .http (Integration)  
+**Target Platform**: Spring Boot Web Application
+**Project Type**: Backend Web Service  
+**Performance Goals**: [e.g., <200ms latency, 100 concurrent users]  
+**Constraints**: Separation of concerns, DTO pattern, Interface-first
+**Scale/Scope**: [e.g., MVP with X endpoints]
 
 ## Constitution Check
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+- [ ] Layered Architecture (Model, Repository, Service, Controller)
+- [ ] Interface-First Design (IInterface + impl/Implementation)
+- [ ] 100% Service Layer Coverage (JUnit/Mockito)
+- [ ] Entity Isolation (Controllers must only use DTOs)
+- [ ] Relational Database Alignment (Must follow db/diagram.md)
+- [ ] Integration Verification (.http first, then Postman)
+- [ ] Feature Documentation in /docs (Expected behavior, inputs, outputs)
 
 ## Project Structure
 
@@ -44,51 +50,39 @@ specs/[###-feature]/
 ├── data-model.md        # Phase 1 output (/speckit.plan command)
 ├── quickstart.md        # Phase 1 output (/speckit.plan command)
 ├── contracts/           # Phase 1 output (/speckit.plan command)
-└── tasks.md             # Phase 2 output (/speckit.tasks command - NOT created by /speckit.plan)
+└── tasks.md             # Phase 2 output (/speckit.tasks command)
+
+docs/
+└── [feature-name].md    # Feature documentation (Required)
 ```
 
 ### Source Code (repository root)
-<!--
-  ACTION REQUIRED: Replace the placeholder tree below with the concrete layout
-  for this feature. Delete unused options and expand the chosen structure with
-  real paths (e.g., apps/admin, packages/something). The delivered plan must
-  not include Option labels.
--->
 
 ```text
-# [REMOVE IF UNUSED] Option 1: Single project (DEFAULT)
-src/
-├── models/
-├── services/
-├── cli/
-└── lib/
+src/main/java/[package]/
+├── controller/
+│   ├── IUserController.java
+│   └── impl/
+│       └── UserControllerImpl.java
+├── service/
+│   ├── IUserService.java
+│   └── impl/
+│       └── UserServiceImpl.java
+├── repository/
+│   ├── IUserRepository.java
+│   └── impl/
+│       └── UserRepositoryImpl.java
+├── model/
+│   ├── entity/
+│   └── dto/
+└── mapper/
 
-tests/
-├── contract/
-├── integration/
-└── unit/
+src/test/java/[package]/
+└── service/             # Unit tests for services (Mandatory)
 
-# [REMOVE IF UNUSED] Option 2: Web application (when "frontend" + "backend" detected)
-backend/
-├── src/
-│   ├── models/
-│   ├── services/
-│   └── api/
-└── tests/
-
-frontend/
-├── src/
-│   ├── components/
-│   ├── pages/
-│   └── services/
-└── tests/
-
-# [REMOVE IF UNUSED] Option 3: Mobile + API (when "iOS/Android" detected)
-api/
-└── [same as backend above]
-
-ios/ or android/
-└── [platform-specific structure: feature modules, UI flows, platform tests]
+integration/
+├── http/                # .http files for validation (Mandatory)
+└── postman/             # Postman collections (Final implementation)
 ```
 
 **Structure Decision**: [Document the selected structure and reference the real

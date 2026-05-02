@@ -1,0 +1,8 @@
+### Show registration form (MVC)
+GET http://localhost:8080/mvc/auth/register
+
+### Register a new user (MVC)
+POST http://localhost:8080/mvc/auth/register
+Content-Type: application/x-www-form-urlencoded
+
+username=mvcuser&email=mvc@example.com&password=password123&bio=Mvc+bio

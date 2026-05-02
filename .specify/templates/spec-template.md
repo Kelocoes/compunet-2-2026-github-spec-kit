@@ -97,6 +97,8 @@
 
 ### Key Entities *(include if feature involves data)*
 
+**Note**: All entity designs must align with `db/diagram.md`.
+
 - **[Entity 1]**: [What it represents, key attributes without implementation]
 - **[Entity 2]**: [What it represents, relationships to other entities]
 
@@ -111,8 +113,8 @@
 
 - **SC-001**: [Measurable metric, e.g., "Users can complete account creation in under 2 minutes"]
 - **SC-002**: [Measurable metric, e.g., "System handles 1000 concurrent users without degradation"]
-- **SC-003**: [User satisfaction metric, e.g., "90% of users successfully complete primary task on first attempt"]
-- **SC-004**: [Business metric, e.g., "Reduce support tickets related to [X] by 50%"]
+- **SC-003**: Feature documentation in `/docs` is complete and accurately describes inputs/outputs.
+- **SC-004**: Service layer unit tests achieve 100% coverage.
 
 ## Assumptions
 

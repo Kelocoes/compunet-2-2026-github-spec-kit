@@ -1,50 +1,61 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report
+Version change: 1.0.0 → 1.1.0
+List of modified principles:
+- Added Principle VI: Relational Database Integrity & Design Alignment
+Added sections:
+- None
+Removed sections:
+- None
+Templates requiring updates:
+- .specify/templates/plan-template.md (✅ updated)
+- .specify/templates/spec-template.md (✅ updated)
+- .specify/templates/tasks-template.md (✅ updated)
+-->
+# Spring Boot Backend Standard Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Clean Code & Separation of Responsibilities
+The backend must follow a clear separation of concerns using Spring Boot's typical layered architecture: model, repository, services, and controllers. Each layer must have a distinct responsibility, and cross-layer communication must follow strict boundaries. Avoid logic in controllers; delegate to services.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. Interface-First Architecture
+Every service, repository, and controller MUST define an interface starting with 'I' (e.g., `IUserController`). Implementations must reside in an `impl` package within their respective directory (e.g., `src/main/java/.../controller/impl/UserControllerImpl.java`). Dependency injection must be handled via Lombok's `@RequiredArgsConstructor` with `private final` fields.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Rigorous Testing (NON-NEGOTIABLE)
+All service layer methods must have 100% unit test coverage using JUnit 5 and Mockito in `src/test`. Integration tests must be validated using `.http` files in `integration/http` first (executable by the agent). Once validated, a corresponding Postman collection JSON must be generated/updated in `integration/postman`.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Entity Isolation & DTO Pattern
+Entities must NEVER be exposed in the controller layer. All external communication must use DTOs. MapStruct mappers and Lombok (for entities, DTOs, etc.) are mandatory to minimize boilerplate and ensure type safety. Entities must stay within the service/repository layers.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Modern Java Standards & Documentation
+Use Java 17 features, specifically Streams and functional programming patterns where appropriate. For every feature implemented, detailed documentation must be created in `/docs` explaining its purpose, expected behavior, inputs, and outputs.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+### VI. Relational Database Integrity & Design Alignment
+The database schema and its corresponding entities MUST strictly adhere to the design specified in `db/diagram.md`. Any proposed changes to the data model during feature implementation must be reflected in the diagram first. Entity relationships (One-to-Many, Many-to-Many) must follow the established relational patterns in the diagram to ensure cross-feature consistency.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+## Technical Stack & Conventions
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+The application must be developed using the following stack:
+- **Language**: Java 17
+- **Framework**: Spring Boot
+- **Boilerplate**: Lombok (@RequiredArgsConstructor, @Data, @Builder, etc.)
+- **Mapping**: MapStruct
+- **Testing**: JUnit 5, Mockito, Postman
+- **Dependency Management**: Maven (pom.xml)
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+## Integration Testing Workflow
+
+Integration tests follow a strict two-step verification process to ensure endpoint correctness:
+1. **Validation**: Create `.http` files in `integration/http`. These files must be executable to verify the endpoint behavior during development.
+2. **Implementation**: After successful validation, generate or update the Postman collection JSON in `integration/postman`. This serves as the final integration test suite.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+- All Pull Requests and implementation plans must be verified against this constitution.
+- Complexity must be justified if it deviates from the standard layered architecture.
+- No direct field injection is allowed; always use constructor injection via Lombok.
+- Interface/Implementation separation is mandatory for all core layers (Controller, Service, Repository).
+- Documentation in `/docs` is a hard requirement for feature completion.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.1.0 | **Ratified**: 2026-05-01 | **Last Amended**: 2026-05-01

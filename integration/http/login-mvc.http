@@ -1,0 +1,14 @@
+### Show login form (MVC)
+GET http://localhost:8080/mvc/auth/login
+
+### Login via MVC (Username)
+POST http://localhost:8080/mvc/auth/login
+Content-Type: application/x-www-form-urlencoded
+
+username=mvcuser&password=password123
+
+### Login via MVC (Email)
+POST http://localhost:8080/mvc/auth/login
+Content-Type: application/x-www-form-urlencoded
+
+username=mvc@example.com&password=password123

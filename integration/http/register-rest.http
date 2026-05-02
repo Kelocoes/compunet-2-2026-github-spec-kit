@@ -1,0 +1,21 @@
+### Register a new user (REST)
+POST http://localhost:8080/api/auth/register
+Content-Type: application/json
+
+{
+  "username": "restuser",
+  "email": "rest@example.com",
+  "password": "password123",
+  "bio": "Rest bio"
+}
+
+### Register with duplicate username (REST)
+POST http://localhost:8080/api/auth/register
+Content-Type: application/json
+
+{
+  "username": "restuser",
+  "email": "other@example.com",
+  "password": "password123",
+  "bio": "Rest bio"
+}
